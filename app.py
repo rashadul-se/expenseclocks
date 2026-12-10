@@ -11,7 +11,7 @@ import streamlit as st
 DAILY_EXPENSE = 1.50
 START_DATE = date(2023, 9, 1)
 END_DATE = date(2028, 12, 31)
-TZ = ZoneInfo(os.getenv("APP_TZ", "UTC"))
+TZ = ZoneInfo(os.getenv("APP_TZ", "EDT"))
 DB_PATH = os.getenv("DB_PATH", "expenses.db")  # on Render: /data/expenses.db
 SECONDS_PER_DAY = 86_400
 
