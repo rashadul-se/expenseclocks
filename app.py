@@ -8,7 +8,7 @@ import pandas as pd
 import streamlit as st
 
 # ---------------------------------------------------------------- config
-DAILY_EXPENSE = 150.00
+DAILY_EXPENSE = 1.50
 START_DATE = date(2023, 9, 1)
 END_DATE = date(2028, 12, 31)
 TZ = ZoneInfo(os.getenv("APP_TZ", "UTC"))
@@ -82,7 +82,7 @@ def clock_svg(secs_today: float, spent: float, limit: float) -> str:
     r_ring = 150
     circ = 2 * math.pi * r_ring
     frac = min(max(secs_today / SECONDS_PER_DAY, 0), 1)
-    color = "#2e9e5b" if frac < 0.5 else "#e8a020" if frac < 0.85 else "#d64545"
+    color = "#11053B" if frac < 0.5 else "#e8a020" if frac < 0.85 else "#d64545"
 
     parts = [f'<svg viewBox="0 0 360 360" width="100%" style="max-width:380px" xmlns="http://www.w3.org/2000/svg">']
     # face + track + progress ring
