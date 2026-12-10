@@ -7,7 +7,7 @@ import pandas as pd
 import streamlit as st
 
 # ---------------------------------------------------------------- config
-DAILY_EXPENSE = 150.00
+DAILY_EXPENSE = 1.50
 START_DATE = date(2023, 9, 1)
 END_DATE = date(2028, 12, 31)
 TZ = ZoneInfo(os.getenv("APP_TZ", "UTC"))
