@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: expense-tracker
+    runtime: python
+    plan: starter            # persistent disks require a paid plan
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: DB_PATH
+        value: /data/expenses.db
+      - key: APP_TZ
+        value: America/New_York   # change to your timezone
+      - key: PYTHON_VERSION
+        value: 3.11.9
+    disk:
+      name: expense-data
+      mountPath: /data
+      sizeGB: 1
